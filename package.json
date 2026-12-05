@@ -1,0 +1,30 @@
+{
+  "name": "amigolang-bridge",
+  "version": "1.2.1",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://github.com/czuryk/amigolang-bridge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/czuryk/amigolang-bridge.git"
+  },
+  "description": "Sends word lists from Claude or Codex to the Amigolang app on iPhone.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/ciphers": "2.4.0",
+    "qrcode-generator": "^2.0.4",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "amigolang",
+  "interface": {
+    "displayName": "Amigolang"
+  },
+  "plugins": [
+    {
+      "name": "amigolang",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

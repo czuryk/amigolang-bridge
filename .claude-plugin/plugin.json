@@ -1,0 +1,18 @@
+{
+  "name": "amigolang",
+  "version": "1.2.1",
+  "description": "Send word lists from the chat to the Amigolang app on your iPhone.",
+  "author": {
+    "name": "Mike Sevbo"
+  },
+  "homepage": "https://github.com/czuryk/amigolang-bridge",
+  "repository": "https://github.com/czuryk/amigolang-bridge",
+  "license": "MIT",
+  "keywords": ["vocabulary", "language-learning", "flashcards", "iphone"],
+  "mcpServers": {
+    "amigolang": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/server.mjs"]
+    }
+  }
+}

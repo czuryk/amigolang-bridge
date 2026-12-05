@@ -1,0 +1,44 @@
+{
+  "manifest_version": "0.4",
+  "name": "amigolang-bridge",
+  "display_name": "Amigolang",
+  "version": "1.2.1",
+  "description": "Send word lists from the chat to the Amigolang app on your iPhone.",
+  "long_description": "Ask for a vocabulary list in the chat and it arrives on your iPhone end-to-end encrypted. You review it in Amigolang before anything is added. Pair once with a QR code. No Apple ID or account is needed on this computer.",
+  "author": {
+    "name": "Mike Sevbo",
+    "url": "https://github.com/czuryk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/czuryk/amigolang-bridge.git"
+  },
+  "homepage": "https://github.com/czuryk/amigolang-bridge",
+  "documentation": "https://github.com/czuryk/amigolang-bridge#readme",
+  "support": "https://github.com/czuryk/amigolang-bridge/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.mjs"]
+    }
+  },
+  "tools": [
+    { "name": "connect_iphone", "description": "Open a local QR code that pairs this computer with the iPhone." },
+    { "name": "send_word_list", "description": "Send an encrypted word list, with optional examples, to the iPhone for review." },
+    { "name": "get_learning_progress", "description": "Request study progress from the iPhone for recommendations." },
+    { "name": "resend_last_list", "description": "Send a recently sent list again." },
+    { "name": "bridge_status", "description": "Show the connection state and recent lists." },
+    { "name": "disconnect_iphone", "description": "Disconnect the iPhone and remove local keys." }
+  ],
+  "keywords": ["vocabulary", "language learning", "flashcards", "iphone"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

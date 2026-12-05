@@ -1,0 +1,14 @@
+{
+  "name": "amigolang",
+  "description": "Amigolang plugins",
+  "owner": {
+    "name": "Mike Sevbo"
+  },
+  "plugins": [
+    {
+      "name": "amigolang",
+      "source": "./",
+      "description": "Send word lists from the chat to the Amigolang app on your iPhone."
+    }
+  ]
+}

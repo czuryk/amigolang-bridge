@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "amigolang",
+  "version": "1.2.1",
+  "description": "Send word lists from the chat to the Amigolang app on your iPhone.",
+  "author": {
+    "name": "Mike Sevbo"
+  },
+  "homepage": "https://github.com/czuryk/amigolang-bridge",
+  "repository": "https://github.com/czuryk/amigolang-bridge",
+  "license": "MIT",
+  "keywords": ["vocabulary", "language-learning", "flashcards", "iphone"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Amigolang",
+        "shortDescription": "Send word lists to Amigolang on your iPhone",
+        "longDescription": "Ask for a vocabulary list in the chat and it arrives on your iPhone end-to-end encrypted. You review it in Amigolang before anything is added. Pair once with a QR code.",
+        "developerName": "Mike Sevbo",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/czuryk/amigolang-bridge",
+        "privacyPolicyURL": "https://github.com/czuryk/amigolang-bridge#privacy",
+        "defaultPrompt": [
+          "Connect my iPhone to Amigolang.",
+          "Send me 20 Spanish words about food to Amigolang."
+        ],
+        "brandColor": "#6D417B",
+        "composerIcon": "./icon.png",
+        "logo": "./icon.png"
+      }
+    }
+  }
+}
