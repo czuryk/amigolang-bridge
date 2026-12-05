@@ -13,7 +13,8 @@ good word lists. It works in Claude Desktop, Claude Code and Codex on macOS and 
 
 - The Amigolang app on your iPhone.
 - Claude Desktop, Claude Code or Codex on a Mac or a Windows PC.
-- Node.js 20 or later for Claude Code and Codex. Claude Desktop runs the extension with its built-in Node.js.
+- Node.js 20 or later for Claude Code and Codex, including Codex in the ChatGPT desktop app. Claude Desktop runs the
+  extension with its built-in Node.js.
 
 ## Install
 
@@ -37,12 +38,25 @@ claude plugin install amigolang@amigolang
 
 ### Codex
 
+In the ChatGPT desktop app, no Terminal needed:
+
+1. Open **Plugins**, click **Add**, and choose **Add a marketplace**.
+2. Enter `czuryk/amigolang-bridge` in **Source** and click **Add marketplace**.
+3. Find **Amigolang** in the plugin list and click **+** to install it.
+4. Start a new chat in Codex.
+
+With Codex CLI:
+
 ```bash
 codex plugin marketplace add czuryk/amigolang-bridge
 ```
 
-Then start Codex, run `/plugins`, choose the Amigolang marketplace and install **Amigolang**. In the Codex app, open
-the Plugins Directory instead.
+```bash
+codex plugin add amigolang@amigolang
+```
+
+If your terminal says `codex: command not found`, use the ChatGPT app steps above. The app does not add the `codex`
+command to the terminal.
 
 ## Connect your iPhone
 
