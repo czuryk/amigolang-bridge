@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "amigolang-bridge",
   "display_name": "Amigolang",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Send word lists from the chat to the Amigolang app on your iPhone.",
   "long_description": "Ask for a vocabulary list in the chat and it arrives on your iPhone end-to-end encrypted. You review it in Amigolang before anything is added. Pair once with a QR code. No Apple ID or account is needed on this computer.",
   "author": {

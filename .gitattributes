@@ -1,0 +1,3 @@
+# Windows runs .cmd files with CRLF line endings, shell scripts need LF.
+*.cmd text eol=crlf
+scripts/start-server text eol=lf

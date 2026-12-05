@@ -3,7 +3,7 @@
   "mcpServers": {
     "amigolang": {
       "type": "stdio",
-      "command": "node",
+      "command": "./scripts/start-server",
       "args": ["${PLUGIN_ROOT}/dist/server.mjs"],
       "cwd": "${PLUGIN_ROOT}"
     }

@@ -24833,7 +24833,7 @@ var bridge = createBridge({
   openWindow: windowOpener,
   log: logFailure
 });
-var server = new McpServer({ name: "amigolang-bridge", version: "1.2.1" });
+var server = new McpServer({ name: "amigolang-bridge", version: "1.2.2" });
 function senderName() {
   const client = server.server.getClientVersion()?.name?.toLowerCase() ?? "";
   if (client.includes("claude")) return "Claude";

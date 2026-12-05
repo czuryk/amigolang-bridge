@@ -12,9 +12,9 @@ good word lists. It works in Claude Desktop, Claude Code and Codex on macOS and 
 ## What you need
 
 - The Amigolang app on your iPhone.
-- Claude Desktop, Claude Code or Codex on a Mac or a Windows PC.
-- Node.js 20 or later for Claude Code and Codex, including Codex in the ChatGPT desktop app. Claude Desktop runs the
-  extension with its built-in Node.js.
+- Claude Desktop, Claude Code, or Codex in the ChatGPT desktop app, on a Mac or a Windows PC.
+- Nothing else for Claude Desktop and Codex: they run Amigolang with the Node.js they already include. Claude Code
+  needs Node.js 20 or later.
 
 ## Install
 
@@ -38,25 +38,31 @@ claude plugin install amigolang@amigolang
 
 ### Codex
 
-In the ChatGPT desktop app, no Terminal needed:
+Two ways, both in the ChatGPT desktop app on a Mac or a Windows PC. Neither needs a terminal.
+
+**Option 1: add it yourself.**
 
 1. Open **Plugins**, click **Add**, and choose **Add a marketplace**.
 2. Enter `czuryk/amigolang-bridge` in **Source** and click **Add marketplace**.
 3. Find **Amigolang** in the plugin list and click **+** to install it.
 4. Start a new chat in Codex.
 
-With Codex CLI:
+**Option 2: let Codex do it.** Paste this into a new Codex chat and approve the commands when Codex asks. The same
+prompt updates Amigolang later.
 
-```bash
-codex plugin marketplace add czuryk/amigolang-bridge
+```text
+Install the Amigolang plugin for Codex. Use the Codex CLI whose path is in the CODEX_APP_RUNTIME_CLI_PATH
+environment variable, or `codex` if that variable is not set. Run these three commands in order and stop at the
+first error:
+plugin marketplace add czuryk/amigolang-bridge
+plugin marketplace upgrade amigolang
+plugin add amigolang@amigolang
+They need network access and change Codex settings, so ask me to approve them if the sandbox blocks them. Do not
+edit any files yourself. When all three succeed, tell me to start a new chat and say "connect my iPhone".
 ```
 
-```bash
-codex plugin add amigolang@amigolang
-```
-
-If your terminal says `codex: command not found`, use the ChatGPT app steps above. The app does not add the `codex`
-command to the terminal.
+With the standalone Codex CLI, run `codex plugin marketplace add czuryk/amigolang-bridge`, then
+`codex plugin add amigolang@amigolang`.
 
 ## Connect your iPhone
 

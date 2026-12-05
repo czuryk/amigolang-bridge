@@ -35,7 +35,7 @@ const bridge = createBridge({
   log: logFailure,
 });
 
-const server = new McpServer({ name: "amigolang-bridge", version: "1.2.1" });
+const server = new McpServer({ name: "amigolang-bridge", version: "1.2.2" });
 
 function senderName() {
   const client = server.server.getClientVersion()?.name?.toLowerCase() ?? "";

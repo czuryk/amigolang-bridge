@@ -1,0 +1,35 @@
+#!/bin/sh
+# Starts the Amigolang MCP server for Codex with a Node.js runtime that is already on this computer.
+# The ChatGPT app ships Node.js for Codex, so people do not need to install it themselves.
+set -eu
+
+if [ "$#" -lt 1 ]; then
+  echo "Amigolang could not start: missing server path." >&2
+  exit 64
+fi
+
+PATH="${PATH:-/usr/bin:/bin}:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+
+cache_root="${XDG_CACHE_HOME:-${HOME:-}/.cache}"
+for candidate in \
+  "${CODEX_MCP_NODE_PATH:-}" \
+  "${CODEX_BROWSER_USE_NODE_PATH:-}" \
+  "${CODEX_ELECTRON_RESOURCES_PATH:+$CODEX_ELECTRON_RESOURCES_PATH/cua_node/bin/node}" \
+  "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node" \
+  "${HOME:+$HOME/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node}" \
+  "$cache_root/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node"
+do
+  if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+    exec "$candidate" "$@"
+  fi
+done
+
+# A Node.js the person installed, if it is recent enough.
+if node_path=$(command -v node 2>/dev/null) &&
+  "$node_path" -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 20 ? 0 : 1)' 2>/dev/null; then
+  exec "$node_path" "$@"
+fi
+
+echo "Amigolang needs Node.js 20 or later. Update the ChatGPT app, or install Node.js from https://nodejs.org." >&2
+exit 127
